@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAÜ Spor Şube Turnuva</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#14203a;--mute:#5d6a84;--line:#dde3ee;--navy:#173a7a;--on:#fff;--gold:#f2b705;--ok:#e8f5ec;--okt:#17673a;--warn:#a85d00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#18223a;--ink:#eaf0fc;--mute:#9aa7c4;--line:#2a3757;--navy:#5b8def;--on:#08122b;--ok:#15301f;--okt:#7fdc9f;--warn:#ffb74d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1626;--card:#18223a;--ink:#eaf0fc;--mute:#9aa7c4;--line:#2a3757;--navy:#5b8def;--on:#08122b;--ok:#15301f;--okt:#7fdc9f;--warn:#ffb74d;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+header h1{font-size:20px;margin:0;line-height:1.2}
+header small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.logo{font-size:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 10px}
+label{display:block;font-weight:600;margin:0 0 6px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:200px;resize:vertical}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.type{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px 8px;cursor:pointer;text-align:center}
+.type b{display:block;font-size:17px}.type span{font-size:12px;color:var(--mute)}
+.type.on{border-color:var(--navy);background:var(--card);box-shadow:inset 0 0 0 1px var(--navy)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px 16px;background:var(--navy);color:var(--on);cursor:pointer;width:100%}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px}.row .btn{width:auto;flex:1}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
+.err{color:#c62828;font-weight:600;margin:10px 0 0}
+:root[data-theme="dark"] .err{color:#ff8a80}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{flex:1;font:inherit;font-weight:700;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab.on{background:var(--navy);color:var(--on);border-color:var(--navy)}
+.tab:disabled{opacity:.45}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
+th,td{padding:6px 4px;text-align:center;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:12px}
+td.n,th.n{text-align:left;width:38%;word-break:break-word}
+tr.q td{background:var(--ok);font-weight:600}
+tr.q td:first-child{box-shadow:inset 3px 0 var(--okt)}
+.mt{padding:10px 0;border-top:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:14px}
+.hd span:first-child{text-align:right}.hd span{word-break:break-word}
+.hd b{background:var(--bg);border-radius:8px;padding:2px 10px;min-width:56px;text-align:center}
+.hd .w{font-weight:800}
+.st{display:grid;grid-template-columns:1fr 64px 1fr;gap:8px;align-items:center;margin-top:6px}
+.st span{text-align:center;color:var(--mute);font-size:12px}
+.st input{width:64px;text-align:center;font:inherit;font-weight:700;padding:7px 2px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.st input:first-child{justify-self:end}.st input:last-child{justify-self:start}
+.warn{color:var(--warn);font-size:12px;margin:6px 0 0;text-align:center}
+.bye{padding:10px 0;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px}
+.rd{color:var(--mute);font-size:12px;margin:8px 0 0}
+.champ{text-align:center;padding:22px 12px;border:2px solid var(--gold)}
+.champ .t{font-size:44px;line-height:1}.champ b{font-size:22px;display:block;margin:6px 0 12px}
+.note{background:var(--ok);color:var(--okt);padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px;gap:8px;flex-wrap:wrap}
+.top .btn{width:auto;padding:8px 12px;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(5,10,25,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.box{background:var(--card);border-radius:16px;padding:24px 20px;max-width:360px;width:100%;text-align:center}
+.box .t{font-size:56px;line-height:1}.box h2{font-size:20px;margin:8px 0}.box .big{font-size:26px;font-weight:800;margin:4px 0 16px;word-break:break-word}
+.box .row{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">🏆</div><h1>Turnuva Programı<small>Sakarya Üniversitesi Spor Şube</small></h1></header>
+  <div id="app"></div>
+</div>
+<script>
+var KEY="sau-turnuva-v2",$=function(s){return document.querySelector(s)};
+var S=null,ui={mode:"g",size:4,tab:"g",modal:null,note:null};
+try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+if(S&&S.ko)ui.tab="k";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function es(){return[[null,null],[null,null],[null,null]]}
+
+/* ---------- Masa tenisi: 3 set üzerinden, 2 set alan kazanır ---------- */
+function okSet(x,y){var M=Math.max(x,y),D=Math.abs(x-y);return M>=11&&(M===11?D>=2:D===2)}
+function res(sets){
+  var r={wa:0,wb:0,pa:0,pb:0,done:false,err:false,bad:false};
+  for(var i=0;i<3;i++){
+    if(r.wa===2||r.wb===2)break;
+    var s=sets[i];if(!s||s[0]==null||s[1]==null)continue;
+    if(s[0]===s[1]){r.err=true;continue}
+    r.pa+=s[0];r.pb+=s[1];if(!okSet(s[0],s[1]))r.bad=true;
+    if(s[0]>s[1])r.wa++;else r.wb++;
+  }
+  r.done=r.wa===2||r.wb===2;return r;
+}
+function winnerOf(m){if(m.bye)return m.a;var r=res(m.sets);return r.done?(r.wa>r.wb?m.a:m.b):null}
+
+/* ---------- Kurulum ---------- */
+function setup(){
+  var T=[["g3","3’lü Grup","her grupta 3 kişi"],["g4","4’lü Grup","her grupta 4 kişi"],["g6","6’lı Grup","her grupta 6 kişi"],["k","2’li Eşleşme","direkt eleme"]];
+  var cur=ui.mode==="k"?"k":"g"+ui.size;
+  return '<div class="card"><label for="ttl">Turnuva adı (isteğe bağlı)</label><input type="text" id="ttl" placeholder="Örn. Bahar Masa Tenisi Turnuvası"></div>'+
+  '<div class="card"><h2>1. Turnuva türünü seç</h2><div class="types">'+T.map(function(t){return '<button class="type'+(cur===t[0]?" on":"")+'" data-act="type" data-v="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></button>'}).join("")+'</div></div>'+
+  '<div class="card"><h2>2. İsimleri yaz</h2><p class="hint" style="margin:0 0 8px">Her satıra bir isim yaz. Sıra önemli değil, eşleşmeler rastgele yapılır.</p><textarea id="nm" aria-label="İsimler" placeholder="Ali Yılmaz&#10;Ayşe Demir&#10;Mehmet Kaya"></textarea><p class="hint" id="cnt">0 kişi</p><div class="err" id="err"></div></div>'+
+  '<button class="btn" data-act="make">Turnuvayı Oluştur</button>';
+}
+function make(){
+  var names=$("#nm").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);
+  var seen={},dup=null;names.forEach(function(n){var k=n.toLowerCase();if(seen[k])dup=n;seen[k]=1});
+  var min=ui.mode==="k"?2:3,e=$("#err");
+  if(names.length<min){e.textContent="En az "+min+" isim yazmalısın. Şu an "+names.length+" isim var.";return}
+  if(dup){e.textContent="“"+dup+"” iki kez yazılmış. Aynı isimde iki kişi varsa soyadını da ekle.";return}
+  S={title:$("#ttl").value.trim(),mode:ui.mode,size:ui.size,names:names};
+  draw();ui.tab="g";save();render();window.scrollTo(0,0);
+}
+function draw(){
+  S.ko=0;S.groups=null;S.rounds=[];S.seed={};S.gmap={};
+  if(S.mode==="k"){S.rounds=[makeRound(shuffle(S.names),false,null)];return}
+  var n=S.names.length,g=Math.max(1,Math.ceil(n/S.size)),arr=[];
+  for(var i=0;i<g;i++)arr.push({name:String.fromCharCode(65+i),teams:[]});
+  shuffle(S.names).forEach(function(x,i){arr[i%g].teams.push(x);S.gmap[x]=arr[i%g].name});
+  arr.forEach(function(G){G.matches=roundRobin(G.teams)});
+  S.groups=arr;
+}
+function roundRobin(t){
+  t=t.slice();if(t.length%2)t.push(null);
+  var n=t.length,out=[],r,i;
+  for(r=0;r<n-1;r++){
+    for(i=0;i<n/2;i++){var a=t[i],b=t[n-1-i];if(a&&b)out.push({a:a,b:b,sets:es(),r:r+1})}
+    t.splice(1,0,t.pop());
+  }
+  return out;
+}
+
+/* ---------- Grup puan durumu: kazanılan maç, eşitlikte aralarındaki maç, sonra toplam sayı ---------- */
+function table(G){
+  var t={};G.teams.forEach(function(n){t[n]={n:n,o:0,g:0,m:0,sw:0,sl:0,p:0,h:0}});
+  G.matches.forEach(function(m){
+    var r=res(m.sets);if(!r.done)return;
+    var A=t[m.a],B=t[m.b];A.o++;B.o++;A.sw+=r.wa;A.sl+=r.wb;B.sw+=r.wb;B.sl+=r.wa;A.p+=r.pa;B.p+=r.pb;
+    if(r.wa>r.wb){A.g++;B.m++}else{B.g++;A.m++}
+  });
+  var arr=Object.keys(t).map(function(k){return t[k]}).sort(function(x,y){return y.g-x.g}),out=[],i=0,j;
+  while(i<arr.length){
+    j=i;while(j<arr.length&&arr[j].g===arr[i].g)j++;
+    var grp=arr.slice(i,j);
+    if(grp.length>1){
+      var names=grp.map(function(x){return x.n});
+      G.matches.forEach(function(m){if(names.indexOf(m.a)>=0&&names.indexOf(m.b)>=0){var r=res(m.sets);if(r.done)t[r.wa>r.wb?m.a:m.b].h++}});
+      grp.sort(function(x,y){return y.h-x.h||y.p-x.p});
+    }
+    out=out.concat(grp);i=j;
+  }
+  return out;
+}
+function allPlayed(){return S.groups.every(function(G){return G.matches.every(function(m){return res(m.sets).done})})}
+
+/* ---------- Eleme: her tur havuzdan yeniden eşleşir ---------- */
+function pairUp(list,first){
+  var best=list,bc=1e9;
+  for(var t=0;t<400;t++){
+    var s=shuffle(list),c=0;
+    for(var i=0;i<s.length;i+=2){
+      var a=s[i],b=s[i+1];
+      if(S.gmap[a]&&S.gmap[a]===S.gmap[b])c+=100;
+      if(first&&S.seed[a]&&S.seed[a]===S.seed[b])c+=3;
+    }
+    if(c<bc){bc=c;best=s;if(c===0)break}
+  }
+  return best;
+}
+function makeRound(pool,first,fixed){
+  var n=pool.length,p=1;while(p*2<=n)p*=2;
+  var m=Math.floor(n/2),nb=n%2,byes=[],play=pool;
+  if(nb>0){
+    var had={};S.rounds.forEach(function(r){r.forEach(function(x){if(x.bye)had[x.a]=1})});
+    var c=shuffle(pool).sort(function(x,y){return (had[x]?1:0)-(had[y]?1:0)||(S.seed[x]===1?0:1)-(S.seed[y]===1?0:1)});
+    byes=c.slice(0,nb);play=pool.filter(function(x){return byes.indexOf(x)<0});
+  }
+  var o=fixed||pairUp(play,first),rd=[];
+  for(var i=0;i<o.length;i+=2)rd.push({a:o[i],b:o[i+1],sets:es()});
+  byes.forEach(function(x){rd.push({a:x,bye:true})});
+  return rd;
+}
+function winners(rd){var w=rd.map(winnerOf);return w.indexOf(null)>=0?null:w}
+function champion(){var L=S.rounds[S.rounds.length-1];return L&&L.length===1?winnerOf(L[0]):null}
+function ensureNext(){
+  var L=S.rounds[S.rounds.length-1],w=winners(L);
+  if(w&&w.length>1)S.rounds.push(makeRound(w,false,null));
+}
+function startKO(){
+  var q=S.groups.map(function(G){var t=table(G);return[t[0].n,t[1].n]});
+  S.seed={};q.forEach(function(x){S.seed[x[0]]=1;S.seed[x[1]]=2});
+  var pool=[];q.forEach(function(x){pool.push(x[0],x[1])});
+  var n=pool.length,fixed=null;
+  if(q.length%2===0){fixed=[];for(var i=0;i<q.length;i+=2)fixed.push(q[i][0],q[i+1][1],q[i+1][0],q[i][1])}
+  S.rounds=[makeRound(pool,true,fixed)];S.ko=1;ensureNext();
+  ui.tab="k";save();render();window.scrollTo(0,0);
+}
+function roundName(P){var p=2;while(p<P)p*=2;return p===2?"Final":p===4?"Yarı Final":p===8?"Çeyrek Final":"Son "+p}
+
+/* ---------- Ekranlar ---------- */
+function matchBox(m,attrs,locked){
+  var r=res(m.sets),d=locked?" disabled":"",h='<div class="mt"><div class="hd"><span class="'+(r.done&&r.wa>r.wb?"w":"")+'">'+esc(m.a)+'</span><b>'+(r.wa+r.wb?r.wa+" - "+r.wb:"vs")+'</b><span class="'+(r.done&&r.wb>r.wa?"w":"")+'" style="text-align:left">'+esc(m.b)+'</span></div>';
+  var two=res(m.sets.slice(0,2)),n=(two.wa===1&&two.wb===1)?3:2;
+  for(var i=0;i<n;i++){
+    var s=m.sets[i];
+    h+='<div class="st"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="next" aria-label="'+esc(m.a)+' '+(i+1)+'. set" '+attrs+' data-k="'+i+'" data-s="a" value="'+(s[0]==null?"":s[0])+'"'+d+'><span>'+(i+1)+'. set</span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="next" aria-label="'+esc(m.b)+' '+(i+1)+'. set" '+attrs+' data-k="'+i+'" data-s="b" value="'+(s[1]==null?"":s[1])+'"'+d+'></div>';
+  }
+  if(r.err)h+='<p class="warn">Bir setin skoru beraber olamaz.</p>';
+  else if(r.bad)h+='<p class="warn">Set skorunu kontrol et: 11 sayıya ulaşan ve en az 2 sayı fark yapan seti alır.</p>';
+  return h+'</div>';
+}
+function groupsView(){
+  var locked=!!S.ko,h="";
+  if(!locked)h+='<div class="note">Her maçın set skorlarını yaz (örn. 11 ve 7). 2 set alan maçı kazanır. Yeşil satırlar gruptan çıkan ilk 2 kişidir.</div>';
+  S.groups.forEach(function(G,gi){
+    h+='<div class="card"><h2>'+G.name+' Grubu</h2><table><tr><th class="n">İsim</th><th>O</th><th>G</th><th>M</th><th>Set</th><th>Sayı</th></tr>';
+    table(G).forEach(function(t,i){h+='<tr'+(i<2?' class="q"':'')+'><td class="n">'+esc(t.n)+'</td><td>'+t.o+'</td><td><b>'+t.g+'</b></td><td>'+t.m+'</td><td>'+t.sw+'-'+t.sl+'</td><td>'+t.p+'</td></tr>'});
+    h+='</table><p class="hint" style="margin:0 0 6px">O: oynadığı maç · G: kazandığı maç · M: kaybettiği maç · Sayı: maçlarda yaptığı toplam sayı. Sıralama: kazanılan maç, eşitlikte kendi aralarındaki maç, sonra toplam sayı.</p>';
+    var last=0;
+    G.matches.forEach(function(m,mi){
+      if(m.r!==last){last=m.r;h+='<p class="rd">'+m.r+'. tur</p>'}
+      h+=matchBox(m,'data-g="'+gi+'" data-m="'+mi+'"',locked);
+    });
+    h+='</div>';
+  });
+  if(locked)h+='<div class="note">Gruplar tamamlandı. Eleme aşaması başladı.</div>';
+  else h+='<button class="btn" data-act="ko"'+(allPlayed()?"":" disabled")+'>Eleme Aşamasını Başlat</button>'+(allPlayed()?"":'<p class="hint">Tüm grup maçlarının skoru girilince bu düğme açılır.</p>');
+  return h;
+}
+function koView(){
+  var h="",ch=champion();
+  if(ui.note){h+='<div class="note">'+ui.note+'</div>';ui.note=null}
+  if(S.mode==="g"&&S.rounds.length===1)h+='<div class="note">İlk turda grup birincileri başka gruptan çıkan ikincilerle eşleşti. Oyuncu sayısı tek kalırsa sadece bir kişi bay geçer. Aynı gruptan çıkanlar mümkün olduğunca finale kadar karşılaşmaz.</div>';
+  if(ch)h+='<div class="card champ"><div class="t">🏆</div><b>'+esc(ch)+'</b><button class="btn" data-act="reset">Ana Menüye Dön</button></div>';
+  S.rounds.forEach(function(rd,ri){
+    h+='<div class="card"><h2>'+roundName(rd.reduce(function(s,m){return s+(m.bye?1:2)},0))+'</h2>';
+    rd.forEach(function(m,i){h+=m.bye?'<div class="bye"><b>'+esc(m.a)+'</b> bay geçti, bir üst tura çıktı</div>':matchBox(m,'data-r="'+ri+'" data-i="'+i+'"',false)});
+    h+='</div>';
+  });
+  if(!ch)h+='<p class="hint" style="text-align:center">Bu turun tüm maçları girilince sonraki tur eşleşmeleri otomatik yapılır.</p>';
+  return h;
+}
+function modal(){
+  var M=ui.modal;if(!M)return"";
+  var b;
+  if(M.t==="champ")b='<div class="t">🏆</div><h2>Şampiyon</h2><div class="big">'+esc(M.n)+'</div><button class="btn" data-act="doreset">Ana Menüye Dön</button><div class="row"><button class="btn sec" data-act="close">Turnuva tablosunu gör</button></div>';
+  else b='<h2>'+(M.t==="reset"?"Yeni turnuva başlatılsın mı?":"Eşleşmeler yeniden karıştırılsın mı?")+'</h2><p class="hint">'+(M.t==="reset"?"Mevcut turnuva ve girilen tüm skorlar silinir.":"Girilen tüm skorlar silinir.")+'</p><div class="row"><button class="btn sec" data-act="close">Vazgeç</button><button class="btn" data-act="'+(M.t==="reset"?"doreset":"dodraw")+'">Evet</button></div>';
+  return '<div class="ov"><div class="box" role="dialog" aria-modal="true">'+b+'</div></div>';
+}
+function render(skip){
+  var a=$("#app");
+  if(!S){a.innerHTML=setup()+modal();var t=$("#nm");t.oninput=function(){var n=t.value.split("\n").filter(function(x){return x.trim()}).length;$("#cnt").textContent=n+" kişi"};return}
+  var h='<div class="top"><div><b>'+esc(S.title||"Turnuva")+'</b><div class="hint" style="margin:0">'+S.names.length+' kişi · '+(S.mode==="k"?"2’li eşleşme":S.size+"’lü grup")+'</div></div><div class="row"><button class="btn sec" data-act="redraw">Yeniden karıştır</button><button class="btn sec" data-act="reset">Yeni turnuva</button></div></div>';
+  if(S.mode==="g")h+='<div class="tabs"><button class="tab'+(ui.tab==="g"?" on":"")+'" data-act="tab" data-v="g">Gruplar</button><button class="tab'+(ui.tab==="k"?" on":"")+'" data-act="tab" data-v="k"'+(S.ko?"":" disabled")+'>Eleme</button></div>';
+  h+=(S.mode==="k"||ui.tab==="k")?koView():groupsView();
+  var ae=document.activeElement,sel=(!skip&&ae&&ae.dataset&&ae.dataset.k!==undefined)?dsel(ae):null;
+  a.innerHTML=h+modal();
+  if(sel&&!ui.modal){var nn=$(sel);if(nn){nn.focus();try{nn.setSelectionRange(nn.value.length,nn.value.length)}catch(x){}}}
+}
+
+/* ---------- Olaylar ---------- */
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");if(!b)return;var act=b.dataset.act;
+  if(act==="type"){var v=b.dataset.v,k=[$("#ttl").value,$("#nm").value];ui.mode=v==="k"?"k":"g";if(v!=="k")ui.size=+v.slice(1);render();$("#ttl").value=k[0];$("#nm").value=k[1];$("#nm").oninput()}
+  else if(act==="make")make();
+  else if(act==="tab"){ui.tab=b.dataset.v;render()}
+  else if(act==="ko")startKO();
+  else if(act==="redraw"){ui.modal={t:"redraw"};render()}
+  else if(act==="reset"){ui.modal={t:"reset"};render()}
+  else if(act==="close"){ui.modal=null;render()}
+  else if(act==="dodraw"){ui.modal=null;draw();ui.tab="g";save();render();window.scrollTo(0,0)}
+  else if(act==="doreset"){ui.modal=null;S=null;ui.tab="g";try{localStorage.removeItem(KEY)}catch(x){}render();window.scrollTo(0,0)}
+});
+function commit(t){
+  var d=t.dataset;if(!S||d.k===undefined)return;
+  var v=t.value.replace(/\D/g,"");v=v===""?null:Math.min(99,parseInt(v,10));
+  var idx=d.s==="a"?0:1;
+  if(d.g!==undefined){S.groups[+d.g].matches[+d.m].sets[+d.k][idx]=v;save();return}
+  var r=+d.r,m=S.rounds[r][+d.i],before=winnerOf(m),cb=champion();
+  m.sets[+d.k][idx]=v;
+  if(winnerOf(m)!==before&&S.rounds.length>r+1){S.rounds.length=r+1;ui.note="Bir maçın sonucu değiştiği için sonraki turlar silindi. Bu turun maçları bitince yeniden eşleşecek."}
+  ensureNext();
+  var ca=champion();if(ca&&ca!==cb)ui.modal={t:"champ",n:ca};
+  save();
+}
+function dsel(t){var d=t.dataset,q="input";["g","m","r","i","k","s"].forEach(function(x){if(d[x]!==undefined)q+='[data-'+x+'="'+d[x]+'"]'});return q}
+function go(t){ /* kaydet ve sıradaki kutuya geç: sol, sağ, alt satır sol, sağ... */
+  var sel=dsel(t);commit(t);render(true);
+  var all=[].slice.call(document.querySelectorAll("#app input[data-k]:not([disabled])")),i=all.indexOf($(sel));
+  if(!ui.modal&&i>=0&&all[i+1]){all[i+1].focus();all[i+1].select()}
+}
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.k!==undefined){commit(t);setTimeout(function(){render()},0)}});
+document.addEventListener("keydown",function(e){var t=e.target;if(e.key==="Enter"&&t.dataset&&t.dataset.k!==undefined){e.preventDefault();go(t)}});
+document.addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.k!==undefined){var c=t.value.replace(/\D/g,"");if(c!==t.value)t.value=c;if(c.length>=2||/^[03-9]$/.test(c))go(t)}});
+render();
+</script>
+</body>
+</html>
